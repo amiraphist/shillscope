@@ -710,8 +710,10 @@ function open(){$('drw').classList.add('on');$('dsh').classList.add('on');$('drw
 function close(){$('drw').classList.remove('on');$('dsh').classList.remove('on');$('drw').setAttribute('aria-hidden','true')}
 $('cl').onclick=open;$('dx').onclick=close;$('dsh').onclick=close;addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 function st(t,c){var p=$('dst');p.className=c||'';p.innerHTML=t}
+/* beacon 4.8.5-ecad security fix (GHSA-mv5x-v682-497f): drop peers paired with the old kit, once */
+(function(){try{if(localStorage.getItem('ss:bcv')==='4.8.5')return;Object.keys(localStorage).filter(function(k){return k.indexOf('beacon:')===0}).forEach(function(k){localStorage.removeItem(k)});if(window.indexedDB&&indexedDB.databases)indexedDB.databases().then(function(L){L.forEach(function(d){if(d.name&&/beacon/i.test(d.name))indexedDB.deleteDatabase(d.name)})}).catch(function(){});localStorage.setItem('ss:bcv','4.8.5')}catch(e){}})();
 var BX=null;
-function loadBeacon(){if(window.beacon)return Promise.resolve(window.beacon);return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://shillscope.art/assets/vendor/walletbeacon-4.8.1.min.js';s.integrity='sha384-BRG93bqbyUWvDu3ImCSrlsOmHKakx1XM9AZiihMekRYBJinl0IKE5XZxTU14EG1K';s.crossOrigin='anonymous';s.onload=function(){window.beacon?ok(window.beacon):no()};s.onerror=no;document.head.appendChild(s)})}
+function loadBeacon(){if(window.beacon)return Promise.resolve(window.beacon);return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://shillscope.art/assets/vendor/walletbeacon-4.8.5-ecad.min.js';s.integrity='sha384-CYDsr1+ap1bka99f19x9lYNsh2WOEn3K4nWDVYcxoVk4wwp9kfksv8+wW9D0/Vit';s.crossOrigin='anonymous';s.onload=function(){window.beacon?ok(window.beacon):no()};s.onerror=no;document.head.appendChild(s)})}
 var OKK=/^KT1[1-9A-HJ-NP-Za-km-z]{33}:\d{1,40}$/,RQ=null;
 function refOk(){if(!RQ)RQ=fetch('https://shillscope.amiraphist.workers.dev/api/ref',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return !!j&&j.tez===REF&&/^tz1[1-9A-HJ-NP-Za-km-z]{33}$/.test(REF)}).catch(function(){RQ=null;return false});return RQ}
 function fresh(ks){ks=ks.filter(function(k){return OKK.test(k)});var w=ks.map(function(k){var p=k.split(':');return '{fa_contract:{_eq:"'+p[0]+'"},token_id:{_eq:"'+p[1]+'"}}'}).join(',');
