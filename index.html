@@ -1505,6 +1505,11 @@ function abort(back){reset();W.hidden=true;W.className='tw';W.style.top='';B.cla
 function end(c){if(!st)return;if(!c||stage===1)abort(true);else kick()}
 window.TIDE={start:start,got:got,end:end,abort:abort,hold:hold,art:function(){return [k,K]}};
 })();</script>
+<script>/* anonymous collect log (2026-12-01): counts only, no wallet address, no ids. co = objkt link click, ce = other market link click, wa/wk/wn = tezos wallet connect asked/connected/failed, ss/sf = collect all sent/failed */
+(function(){var A=window.SSB||'',M=/(^|\.)(transient\.xyz|superrare\.com|opensea\.io|foundation\.app|fxhash\.xyz|teia\.art|zora\.co|manifold\.xyz|exchange\.art|magiceden\.io|versum\.xyz|8bidou\.com|xrp\.cafe|artcollect\.io)$/i;
+window.__sh=function(e){try{var u=A+'/api/hit?e='+e;if(navigator.sendBeacon&&navigator.sendBeacon(u))return;fetch(u,{method:'POST',keepalive:true,mode:'no-cors'}).catch(function(){})}catch(_){}};
+function ck(e){if(e.type==='auxclick'&&e.button!==1)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var h=new URL(a.href).hostname.replace(/^www\./i,'');if(/(^|\.)objkt\.com$/i.test(h))__sh('co');else if(M.test(h))__sh('ce')}catch(_){}}
+document.addEventListener('click',ck,{capture:true,passive:true});document.addEventListener('auxclick',ck,{capture:true,passive:true});})();</script>
 <script>/* objkt fee sharing: add referrer to objkt links at click time */
 (function(){var R='tz1hoapdBuxGVbq27HjGNktqkb82SYuoPB45';
 function fx(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href);if(!/(^|\.)objkt\.com$/.test(u.hostname))return;if(!u.searchParams.get('ref')){u.searchParams.set('ref',R);a.href=u.toString();}}catch(_){}}
@@ -1635,23 +1640,23 @@ function op(l){var k=String(l.bigmap_key),m=l.marketplace_contract,v;
   else if(m==='KT1WvzYHCNBvDSdwafTHv7nJ1dWmZ8GCYuuC')v={entrypoint:'fulfill_ask',value:{prim:'Pair',args:[{int:k},{prim:'None'}]}};
   else v={entrypoint:'collect',value:{int:k}};
   return {kind:'transaction',destination:m,amount:String(l.price),parameters:v}}
-$('dtzb').onclick=async function(){var b=this,xs=tzList().filter(function(x){return L[x.k]&&L[x.k].l}).slice(0,MAX);if(!xs.length)return;
+$('dtzb').onclick=async function(){var stg=0,b=this,xs=tzList().filter(function(x){return L[x.k]&&L[x.k].l}).slice(0,MAX);if(!xs.length)return;
   busy=1;b.disabled=true;b.textContent='checking prices\u2026';st('one signature in your tezos wallet \u00b7 objkt + teia');
   try{
     if(!await refOk()){st('collect all is paused for a quick safety check. you can still collect each piece on its page.','err');return}
     b.textContent='connecting wallet\u2026';var bc=await loadBeacon();
     if(!BX)BX=new bc.DAppClient({name:'shillscope',network:{type:bc.NetworkType?bc.NetworkType.MAINNET:'mainnet'}});
-    var acc=await BX.getActiveAccount();if(!acc){await BX.requestPermissions();acc=await BX.getActiveAccount()}
+    var acc=await BX.getActiveAccount();if(!acc){__sh('wa');stg=1;await BX.requestPermissions();acc=await BX.getActiveAccount()}if(acc){__sh('wk');stg=2}else __sh('wn');
     var me=acc&&acc.address;b.textContent='checking prices\u2026';
     var o=await fresh(xs),ops=[],sum=0,skip=0;
     xs.forEach(function(x){var l=pick(o[x.k],me);L[x.k]={l:l};if(!l){skip++;return}ops.push({k:x.k,o:op(l)});sum+=l.price/1e6});
     paint();if(!ops.length){st('none of these can be collected right now','err');return}
     b.textContent='confirm in your wallet\u2026';
     var r=await BX.requestOperation({operationDetails:ops.map(function(x){return x.o})});
-    var h=r&&(r.transactionHash||r.opHash);
+    var h=r&&(r.transactionHash||r.opHash);__sh('ss');stg=3;
     ops.forEach(function(x){delete L[x.k];try{unfav(x.k)}catch(e){}});
     st('collected '+ops.length+' \u00b7 '+tz(sum)+(h&&/^o[1-9A-HJ-NP-Za-km-z]{50}$/.test(h)?' \u00b7 <a href="https://tzkt.io/'+esc(h)+'" target="_blank" rel="noopener">view on tzkt</a>':'')+(skip?' \u00b7 '+skip+' skipped (sold or not listed)':''),'ok');
-  }catch(e){var m=(e&&(e.description||e.message||e.errorType))||'';st(/abort|reject|cancel/i.test(m)?'cancelled in wallet':'didn\u2019t go through'+(m?': '+esc(String(m).slice(0,80)):''),'err')}
+  }catch(e){try{if(stg===1)__sh('wn');else if(stg===2)__sh('sf')}catch(_){}var m=(e&&(e.description||e.message||e.errorType))||'';st(/abort|reject|cancel/i.test(m)?'cancelled in wallet':'didn\u2019t go through'+(m?': '+esc(String(m).slice(0,80)):''),'err')}
   finally{busy=0;paint()}};
 refresh(true);
 })();
