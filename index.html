@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://shillscope.amiraphist.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src https:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>shillscope · NFT shill thread gallery for X</title>
@@ -452,12 +453,12 @@ body.feedmode .zoom{display:none}
 .hth i{font-style:normal;font-size:10px;color:var(--acc)}
 .hth:not(.on){pointer-events:none}
 .hth{padding-right:16px}
-#wheel .hth{padding-right:72px}
+#wheel .hth{padding-right:118px}#wheel .hth b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scope{position:absolute;right:5px;top:50%;transform:translateY(-50%);z-index:3;height:26px;padding:0 11px;font-size:10.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:visible}
 @media (max-width:820px){ #scope{height:28px;padding:0 12px;font-size:11px} }
 #scope::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ca),transparent 0 62%,rgba(224,36,43,.25) 72%,#e0242b 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cmgspin 3s linear infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#scope::after{animation:none;background:#e0242b;opacity:.6}}
-body.loaded #hot{display:none}
+body.loaded #hot{display:none}#hot{transition:opacity .25s ease,visibility .25s}body.tiding #hot{opacity:0;visibility:hidden;pointer-events:none}
 #slab{position:relative;z-index:1;margin:16px auto 0;width:min(320px,92%);display:flex;align-items:center;justify-content:center;gap:14px;user-select:none;-webkit-user-select:none}
 #slab .dot{flex:none;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:blink 2s infinite}
 #slab .px{display:flex;align-items:baseline;gap:4px;color:#fff;white-space:nowrap;min-width:0}
@@ -726,7 +727,7 @@ function platformOf(url){
   let h=''; try{ const u=new URL(url); if(!/^https?:$/.test(u.protocol)) return null; h=u.hostname.replace(/^www\./,''); }catch{ return null; }
   if (/(^|\.)(x|twitter)\.com$|t\.co$/.test(h)) return null;
   for (const [d,name,chain] of PLATFORMS) if (h===d || h.endsWith('.'+d) || h.includes(d)) return {name,chain,host:h,known:true};
-  return {name:h.split('.').slice(-2,-1)[0]||h, chain:null, host:h, known:false};
+  return null; /* only nft platforms 2026-12-01 */
 }
 
 /* ================= parsing a comment ================= */
@@ -1009,7 +1010,7 @@ const IC_RT='<svg class="ic r" viewBox="0 0 24 24" width="15" height="15" fill="
 function statsOf(x,full){ const d='<i class="dot">•</i>', c=x.replies||0;
   return `<div class="stats">${`<span>${IC_HEART}${fmt(x.likes)}</span>`}${d}<span>${IC_RT}${fmt(x.reposts)}</span>${full?`${d}<span>${fmt(c)} comment${c===1?'':'s'}</span>`:''}${d}<span>${ago(x.created_at)}</span></div>`; }
 function tagsOf(x){
-  return [ x.platform?`<span class="tag plat">${esc(x.platform)}</span>`:'', x.price?`<span class="tag price">${esc(x.price.label)}</span>`:'',
+  return [ x.platform?`<span class="tag plat">${esc(x.platform)}</span>`:'', x.price?`<span class="tag price">${esc(x.price.label)}${usdOf(x.price)?` <span class="usd">≈ ${usdTxt(usdOf(x.price))}</span>`:""}</span>`:'',
     x.ed?`<span class="tag">${esc(x.ed)}</span>`:'', x.sale==='auction'?`<span class="tag auc">auction</span>`:x.sale==='mint'?`<span class="tag auc">mint</span>`:'', x.chain&&!(x.buy&&x.buy.p.chain===x.chain&&x.platform)?`<span class="tag">${esc(x.chain)}</span>`:'',
     x._gem?`<span class="tag gem">gem</span>`:'', x._acs?`<span class="tag">${esc(x._acs)}</span>`:'', x._st?`<span class="tag${x._st==='sold'?' sold':''}">${esc(x._st)}</span>`:'' ].join('');
 }
@@ -1377,7 +1378,7 @@ body.loaded #infob{top:20px;right:63px}
 <ol><li>Paste the link of any <span class="xg">𝕏</span> post where artists share their work, then press Go.</li><li>Browse in masonry, grid or feed view. Filter by 1/1, auction or buy now, sort by price, or shuffle.</li><li>Add pieces to your Collect List to see the total. Tezos pieces on objkt and Teia can be collected together with one wallet signature; open any card to buy it on objkt, Transient or OpenSea.</li></ol>
 <h3>Who it's for</h3>
 <ul><li><b>Collectors:</b> find standout work among hundreds of replies, compare prices and build a shortlist.</li><li><b>Artists:</b> keep your work from getting lost in busy threads.</li><li><b>Curators:</b> review a large body of work in a single visual space.</li></ul>
-<p class="fn">Free, no account needed. ShillScope is not a marketplace; every purchase happens on the artist's own platform. Collects on objkt carry a small referral to ShillScope, at no extra cost to you.</p>
+<p class="fn">Free, no account needed. ShillScope is not a marketplace; every purchase happens on the artist's own platform. Collects on objkt carry a small referral to ShillScope, at no extra cost to you.<br><a href="/about/">about</a> · <a href="/privacy/">privacy</a> · <a href="/terms/">terms</a></p>
 <button class="ic" type="button">close</button></div></div>
 <script>(function(){var m=document.getElementById('infm'),b=document.getElementById('infob'),t=document.getElementById('tipb');if(!m||!b)return;
 function pos(){if(document.body.classList.contains('loaded')||!t||!t.offsetWidth){b.style.right='';return;}var r=b.offsetParent?b.offsetParent.clientWidth:innerWidth;b.style.right=(r-t.offsetLeft+8)+'px';}
@@ -1442,7 +1443,7 @@ function setD(D,c){D=Math.round(D);if(D!==Dc){Dc=D;el.style.setProperty('--D',D+
  if(c!==cap){cap=c;W.classList.toggle('nocap',!c)}}
 function place(){   // .u: the block sits in the space the slogan + box left, centred between the logo and the next visible thing below it
  var h=H1&&H1.getBoundingClientRect();if(!h||!h.height){return}
- var lim=innerHeight-8;['#hot','#slab','#hero .tagline'].some(function(s){var r=vis(document.querySelector(s));if(r&&r.top>h.bottom+20){lim=Math.min(lim,r.top);return true}return false});
+ var lim=innerHeight-8;['#slab','#hero .tagline'].some(function(s){var r=vis(document.querySelector(s));if(r&&r.top>h.bottom+20){lim=Math.min(lim,r.top);return true}return false});
  var Dn=innerWidth<=820?126:150,av=lim-h.bottom,CH=26,D=Math.min(Dn,av-16-CH),c=1;   // 6px under the logo, 10px above the hot list label at least
  if(D<96){c=0;D=Math.max(80,Math.min(Dn,av-16))}
  setD(D,c);var bh=D+(c?CH:0);
@@ -1668,7 +1669,7 @@ refresh(true);
 .ssr.sh-s .f{border-radius:2px}.ssr.sh-c .f{border-radius:50%}
 .ssr.sh-h .f{border-radius:0;background:none;box-shadow:none}.ssr.sh-h .f img,.ssr.sh-h .f video{clip-path:polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%)}
 .ssr .fl{position:absolute;left:50%;width:min(900px,96%);height:110px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 30%,rgba(224,36,43,.22),rgba(224,36,43,.06) 55%,transparent 75%);filter:blur(6px);pointer-events:none}
-.ssr .nr{pointer-events:none}.ssr .cp{position:absolute;left:calc(var(--W)/-2);top:0;width:var(--W);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;pointer-events:none;font:normal clamp(6.5px,calc(var(--W)*.058),9.5px)/1.45 'JetBrains Mono',monospace;letter-spacing:.02em}.ssr .cp b,.ssr .cp i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssr .cp b{font-weight:400;color:#e6e6e6}.ssr .cp.on b{font-weight:700;color:#fff}.ssr .cp.on i{color:rgba(255,255,255,.75)}.ssr .cp i{font-style:normal;color:rgba(255,255,255,.55);font-size:.9em}[data-theme=light] .ssr .cp b{color:#111}[data-theme=light] .ssr .cp i{color:rgba(0,0,0,.5)}[data-theme=light] .ssr .cp.on b{color:#000}[data-theme=light] .ssr .cp.on i{color:rgba(0,0,0,.7)}.ssr .tk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,94%);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.ssr .nr{pointer-events:none}.ssr .cp{position:absolute;left:calc(var(--W)/-2);top:0;width:var(--W);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;pointer-events:none;font:normal clamp(10px,calc(var(--W)*.058),13px)/1.45 'JetBrains Mono',monospace;letter-spacing:.02em}.ssr .cp b,.ssr .cp i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssr .cp b{font-weight:400;color:#e6e6e6}.ssr .cp.on b{font-weight:700;color:#fff}.ssr .cp.on i{color:rgba(255,255,255,.75)}.ssr .cp i{font-style:normal;color:rgba(255,255,255,.55);font-size:.9em}@media (max-width:820px){.ssr .cp{font-size:clamp(9px,calc(var(--W)*.058),12px)}}[data-theme=light] .ssr .cp b{color:#111}[data-theme=light] .ssr .cp i{color:rgba(0,0,0,.5)}[data-theme=light] .ssr .cp.on b{color:#000}[data-theme=light] .ssr .cp.on i{color:rgba(0,0,0,.7)}.ssr .tk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,94%);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .ssr .tk div{display:inline-flex;white-space:nowrap;will-change:transform;font:normal 11px/1.6 'JetBrains Mono',monospace;letter-spacing:.03em;color:#8d8d8d}
 .ssr .tk span{padding:0 18px}.ssr .tk b{font-weight:500;color:#e6e6e6}.ssr .tk i{font-style:normal;color:#e0242b;padding-left:18px}
 [data-theme=light] .ssr .tk div{color:#666}[data-theme=light] .ssr .tk b{color:#111}[data-theme=light] .ssr .f{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
@@ -1719,8 +1720,8 @@ function ssRing(R,o){
  /* box ends just under the front names, so the content below sits at a fixed small gap at any size */
  function fitH(){if(!NR||!alive)return;if(EX&&NR.ns.length){var t1=R.getBoundingClientRect().top,tf=NR.style.transform;var b1=0;[-20,-10,0,10,20].forEach(function(an){NR.style.transform='rotateX('+C.x+'deg) rotateZ('+C.z+'deg) rotateY('+an+'deg)';b1=Math.max(b1,NR.ns[0].getBoundingClientRect().bottom)});NR.style.transform=tf;if(b1>t1)R.style.height=Math.ceil(b1-t1+18)+'px';return}var t0=R.getBoundingClientRect().top,ro=(C.rows-1)*180/N,mx=0;NR.ns.forEach(function(n,i){if(Math.cos((-i*360/N-rot-ro)*Math.PI/180)>.9){var b=n.getBoundingClientRect().bottom;if(b>mx)mx=b}});if(mx>t0)R.style.height=Math.ceil(mx-t0+18)+'px'}
  function paint(){rows.forEach(function(r,i){var ro=i*180/N;r.st.style.transform='rotateX('+C.x+'deg) rotateZ('+C.z+'deg) rotateY('+(rot+ro).toFixed(2)+'deg)';
-   r.cards.forEach(function(c){var w=((c.a+rot+ro)%360+360)%360,k=Math.cos(w*Math.PI/180);c.el.style.opacity=(.34+.66*Math.pow(Math.max(0,k),.8)).toFixed(3);var fz=c.fz||(c.fz=c.el.querySelector('.f'));if(fz){var g=(1+.1*Math.pow(Math.max(0,k),12)).toFixed(4);if(g!==c.g){c.g=g;fz.style.transform='scale('+g+')'}}c.k=k;c.w=w;if(IN){var dl=Math.min(w,360-w)/180*.38,q=Math.max(0,Math.min(1,(IN.p-dl)/.62)),q1=q-1,eb=1+2.4*q1*q1*q1+1.4*q1*q1,eo=1-Math.pow(1-q,3);c.el.style.transform='rotateY('+c.a+'deg) translateZ('+(rad*eb).toFixed(1)+'px) scale('+(.3+.7*eo).toFixed(3)+')';c.el.style.opacity=(parseFloat(c.el.style.opacity)*Math.min(1,q*2.5)).toFixed(3)}if(c.vd){var on=vis&&!document.hidden&&k>.55;if(on&&!c.vd.src){c.vd.src=c.vd.getAttribute('data-src')}if(on&&c.vd.paused){var p=c.vd.play();if(p&&p.catch)p.catch(function(){})}else if(!on&&!c.vd.paused)c.vd.pause()}})});
-  if(NR){var ro=(C.rows-1)*180/N;NR.style.transform='rotateX('+C.x+'deg) rotateZ('+C.z+'deg) rotateY('+(-(rot+ro)).toFixed(2)+'deg)';NR.ns.forEach(function(n,i){var k=Math.cos((-i*360/N-rot-ro)*Math.PI/180),on=k>.985;n.style.opacity=IN?(on?Math.max(0,(IN.p-.7)/.3):0).toFixed(3):on?'1':(.04+.5*Math.pow(Math.max(0,k),14)).toFixed(3);if(on!==n.on){n.on=on;n.classList.toggle('on',on)}})}}
+   r.cards.forEach(function(c){var w=((c.a+rot+ro)%360+360)%360,k=Math.cos(w*Math.PI/180);c.el.style.opacity=(k>=0?.34+.66*Math.pow(k,.8):.34*Math.pow(1+k,1.6)).toFixed(3);var fz=c.fz||(c.fz=c.el.querySelector('.f'));if(fz){var g=(1+.1*Math.pow(Math.max(0,k),12)).toFixed(4);if(g!==c.g){c.g=g;fz.style.transform='scale('+g+')'}}c.k=k;c.w=w;if(IN){var dl=Math.min(w,360-w)/180*.38,q=Math.max(0,Math.min(1,(IN.p-dl)/.62)),q1=q-1,eb=1+2.4*q1*q1*q1+1.4*q1*q1,eo=1-Math.pow(1-q,3);c.el.style.transform='rotateY('+c.a+'deg) translateZ('+(rad*eb).toFixed(1)+'px) scale('+(.3+.7*eo).toFixed(3)+')';c.el.style.opacity=(parseFloat(c.el.style.opacity)*Math.min(1,q*2.5)).toFixed(3)}if(c.vd){var on=vis&&!document.hidden&&k>.55;if(on&&!c.vd.src){c.vd.src=c.vd.getAttribute('data-src')}if(on&&c.vd.paused){var p=c.vd.play();if(p&&p.catch)p.catch(function(){})}else if(!on&&!c.vd.paused)c.vd.pause()}})});
+  if(NR){var ro=(C.rows-1)*180/N;NR.style.transform='rotateX('+C.x+'deg) rotateZ('+C.z+'deg) rotateY('+(-(rot+ro)).toFixed(2)+'deg)';NR.ns.forEach(function(n,i){var k=Math.cos((-i*360/N-rot-ro)*Math.PI/180),on=k>.985;n.style.opacity=IN?(on?Math.max(0,(IN.p-.7)/.3):0).toFixed(3):on?'1':(k>0?.04+.5*Math.pow(k,14):0).toFixed(3);if(on!==n.on){n.on=on;n.classList.toggle('on',on)}})}}
  function tick(t){if(!alive)return;var dt=Math.min(.05,(t-last)/1000);last=t;
   if(IN&&vis&&!document.hidden){if(IN.t0==null)IN.t0=t;IN.p=Math.min(1,(t-IN.t0)/1900);rot=IN.r+80*Math.pow(1-IN.p,3);FL.style.opacity=IN.p.toFixed(3);if(IN.p>=1)inEnd();paint()}
   else if(vis&&!document.hidden&&rows.length&&!ZO){if(tgt!=null){var d=((tgt-rot)%360+540)%360-180;rot+=d*Math.min(1,dt*5);if(Math.abs(d)<.2){rot=tgt;tgt=null;sT=null}}

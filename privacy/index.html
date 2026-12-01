@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>privacy · shillscope</title><link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var s=localStorage.getItem('ss:theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<style>
+:root{--bg:#0a0a0a;--fg:#ededed;--mu:#9a9a9a;--ln:rgba(255,255,255,.12)}
+[data-theme=light]{--bg:#f6f5f2;--fg:#141414;--mu:#666;--ln:rgba(0,0,0,.12)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:16px/1.65 'Space Grotesk',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#bgw{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#mesh{position:absolute;inset:-25%;background:radial-gradient(32% 28% at 32% 42%,rgba(224,36,43,.42),transparent 70%),radial-gradient(28% 26% at 70% 58%,rgba(130,40,210,.26),transparent 70%),radial-gradient(24% 22% at 56% 26%,rgba(255,90,60,.18),transparent 70%);filter:blur(46px);opacity:.5}
+[data-theme=light] #mesh{opacity:.35}
+.pill{position:fixed;top:18px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:37px;padding:0 15px;border-radius:999px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--fg);text-decoration:none;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+[data-theme=light] .pill{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.7));box-shadow:inset 0 1px 1px #fff,0 6px 18px rgba(0,0,0,.08)}
+#home{left:18px}#th{right:18px;width:37px;padding:0;justify-content:center;font-size:15px}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:96px 22px 70px}
+h1{font-size:34px;line-height:1.15;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
+h2{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.05em;color:var(--mu);margin:30px 0 6px;text-transform:lowercase}
+p{margin:0 0 12px}a{color:inherit;text-decoration:underline;text-decoration-color:rgba(224,36,43,.7);text-underline-offset:3px}
+.mu{color:var(--mu);font:13px 'JetBrains Mono',monospace}
+@media (max-width:600px){h1{font-size:27px}main{padding-top:80px}body{font-size:15px}.pill{top:12px}#home{left:12px}#th{right:12px}}
+</style></head><body>
+<div id="bgw"><div id="mesh"></div></div>
+<a class="pill" id="home" href="/">shillscope</a>
+<button class="pill" id="th" type="button" aria-label="light or dark">◐</button>
+<main>
+<h1>privacy</h1>
+<p class="mu">last updated 1 December 2026</p>
+<p>Short version: no account needed, no ads, no tracking cookies, no selling of data.</p>
+<h2>what we count</h2>
+<p>We keep daily totals only: how many visits, which site sent them, and the country, device type, system and browser. We do not store IP addresses and we do not build a profile of any person.</p>
+<h2>what stays on your device</h2>
+<p>Your collect list, theme and display settings are saved in your own browser. You can clear them at any time by clearing this site's data.</p>
+<h2>threads</h2>
+<p>When you paste a thread, we read its public replies and keep a copy for a while so the gallery and its share page load fast. Images are passed through our image service and an image resizer so they load quickly.</p>
+<h2>wallets</h2>
+<p>shillscope never holds your funds or keys. A collect is built in your browser and you approve it in your own wallet. Connecting a wallet only shares its public address. When we ask you to prove a wallet is yours, it is a free signature, never a transaction.</p>
+<h2>artist pages</h2>
+<p>If you sign in with 𝕏 to set up an artist page, we keep your public 𝕏 handle and profile, the wallet addresses you connect, and your page settings. You can disconnect a wallet at any time. To delete your page, email us.</p>
+<h2>referrals</h2>
+<p>Collects on objkt carry a small referral to shillscope, at no extra cost to you.</p>
+<h2>contact</h2>
+<p><a href="mailto:info@shillscope.art">info@shillscope.art</a></p>
+<p class="mu"><a href="/about">about</a> · <a href="/terms">terms</a></p></main>
+<script>document.getElementById('th').onclick=function(){var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('ss:theme',n)}catch(e){}}</script>
+</body></html>
