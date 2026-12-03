@@ -2018,5 +2018,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 body.loaded #cypb{display:none}
 @media (max-width:820px){#cypb{top:14px;left:12px;height:34px;padding:0 13px;font-size:12px}}
 </style><script>(function(){var a=document.createElement('a');a.id='cypb';a.href='/artist';a.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.7"/><path d="M2.8 14c.6-2.6 2.6-4 5.2-4s4.6 1.4 5.2 4"/></svg>create your artist profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>';(document.getElementById('hero')||document.body).appendChild(a)})();</script>
+<script>/* signed in: red pill + menu item -> my profile (2026-12-03) */
+(function(){var h='',t='';try{var me=localStorage.getItem('ss:me')||'';for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('ss:art:')!==0)continue;var v=localStorage.getItem(k)||'',hh=k.slice(7);if(/^[0-9a-f]{64}$/.test(v)&&/^[a-z0-9_]{1,15}$/i.test(hh)){h=hh;t=v;if(hh===me)break}}}catch(e){}
+if(!h)return;var AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>';
+function sw(av){var im=av?'<img src="'+av+'" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none">':'';
+var c=document.getElementById('cypb');if(c){c.href='/'+h;if(im)c.innerHTML=im+'my profile'+AR;else{var s=c.querySelector('svg');c.innerHTML=(s?s.outerHTML:'')+'my profile'+AR}}
+var a=document.querySelectorAll('#mnu .cyp');for(var n=0;n<a.length;n++){a[n].href='/'+h;var sp=a[n].querySelector('span');if(sp)sp.textContent='my profile';if(im){var g=a[n].querySelector('svg');if(g)g.outerHTML=im.replace(/20px/g,'16px')}}}
+fetch('/api/artist/me',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({h:h,token:t})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.owner)return;try{localStorage.setItem('ss:me',h)}catch(e){}
+fetch('/api/artist?h='+h).then(function(r){return r.json()}).then(function(d){var av=d&&d.x&&d.x.avatar||'';if(!/^https:\/\/pbs\.twimg\.com\/[\w\/.-]+$/.test(av))av='';sw(av);setTimeout(function(){sw(av)},1500)}).catch(function(){sw('')})}).catch(function(){})})();
+</script>
 </body>
 </html>
