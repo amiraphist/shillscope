@@ -358,7 +358,7 @@ function ago(t){if(!t)return '–';var s=Math.max(1,Math.round((Date.now()-t)/10
 function d8(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10).replace(/-/g,'')}
 function avi(u){return /^https:\/\//.test(u||'')?'<img class="av2" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="av2"></span>'}
 function fsum(A,k,n){var s=0;for(var i=0;i<n;i++){var f=(A.fn||{})[d8(i)]||{};s+=f[k]||0}return s}
-function artBody(){var A=st.art;if(!A)return '<section><p class="mute">loading…</p></section>';
+function artBody(){var A=st.art;if(!A){if(!st.artF)setTimeout(artLoad,0);return '<section><p class="mute">loading…</p></section>'}
  var t0=new Date();t0.setUTCHours(0,0,0,0);t0=+t0;var ar=A.artists||[];
  var nT=ar.filter(function(a){return a.t>=t0}).length,nY=ar.filter(function(a){return a.t>=t0-864e5&&a.t<t0}).length;
  var tz=ar.filter(function(a){return a.tz}).length,eth=ar.filter(function(a){return a.eth}).length,bd=ar.filter(function(a){return a.badge}).length;
@@ -374,7 +374,7 @@ function artBody(){var A=st.art;if(!A)return '<section><p class="mute">loading�
  var s4='<section><h2>most clicked works <span>opens · collect clicks</span></h2><ul class="wk2">'+((A.works||[]).length?(A.works||[]).map(function(w){var im=w.i?(w.i.charAt(0)==='/'?SSB2+w.i:w.i):'';return '<li>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'<span></span>')+'<span class="nm2"><b>'+esc(w.n||w.k)+'</b><small>@'+esc(w.h)+' · '+ago(w.t)+'</small></span><em>'+fmt(w.o)+'</em><em class="c2">'+fmt(w.c)+'</em></li>'}).join(''):'<li class="mute">no clicks yet</li>')+'</ul></section>';
  return s1+s2+s3+s4}
 var EVN={xok:'signed up',tz:'connected tezos',eth:'connected ethereum',col:'collect click'};
-function liveBody(){var A=st.art,H=st.hl;
+function liveBody(){var A=st.art,H=st.hl;if(!A&&!st.artF||!H&&!st.hlF)setTimeout(artLoad,0);
  var f=(A&&A.feed)||[];
  var s1='<section><h2>live feed <span>newest first</span></h2><ul class="fd2">'+(f.length?f.map(function(e){return '<li>'+avi(e.a)+'<span class="nm2"><b>@'+esc(e.h)+' '+(EVN[e.k]||esc(e.k))+'</b><small>'+(e.n?esc(e.n)+' · ':'')+ago(e.t)+'</small></span><i class="k2 '+esc(e.k)+'"></i></li>'}).join(''):'<li class="mute">nothing yet · sign-ups, wallet connects and collect clicks show here</li>')+'</ul></section>';
  var s2='<section><h2>site health <span>'+(H?'checked '+ago(H.at):'checking…')+' <button class="more2" data-hl2>check again</button></span></h2><ul class="hl2">'+(H?H.checks.map(function(c){var cl=!c.ok?'bad':c.ms>2500?'slow':'ok';return '<li><i class="dot2 '+cl+'"></i><b>'+esc(c.name)+'</b><em>'+(c.ok?fmt(c.ms)+' ms':(c.st?'error '+c.st:'down'))+'</em></li>'}).join(''):'')+'</ul></section>';
@@ -382,8 +382,9 @@ function liveBody(){var A=st.art,H=st.hl;
 document.addEventListener('click',function(e){if(e.target.closest('[data-more2]')){st.artAll=1;render()}else if(e.target.closest('[data-hl2]')){st.hl=null;render();fetch(API+'/api/dash/health',{headers:{authorization:'Bearer '+tok()}}).then(function(r){return r.json()}).then(function(j){st.hl=j;render()}).catch(function(){})}});
 
 /* 2026-12-03: artists/live tabs fetch their own data on tab switch (was stuck on loading) */
-function artLoad(){var t=tok();if(!t)return;var H={headers:{authorization:'Bearer '+t}},J=function(u){return fetch(API+u,H).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
- J('/api/dash/art').then(function(j){if(j){st.art=j;if(st.tab==='art'||st.tab==='live')render()}});if(st.tab==='live')J('/api/dash/health').then(function(j){if(j){st.hl=j;if(st.tab==='live')render()}})}
+function artLoad(n){var t=tok();if(!t)return;n=n||0;var H={headers:{authorization:'Bearer '+t}},J=function(u){return fetch(API+u,H).then(function(r){return r.ok?r.json():null}).catch(function(){return null})},rr=function(){if(st.tab==='art'||st.tab==='live')render()};
+ if(!st.artF&&(st.tab==='art'||st.tab==='live')){st.artF=1;J('/api/dash/art').then(function(j){st.artF=0;if(j){st.art=j;rr()}else if(n<2)setTimeout(function(){artLoad(n+1)},1500)})}
+ if(!st.hlF&&st.tab==='live'&&!st.hl){st.hlF=1;J('/api/dash/health').then(function(j){st.hlF=0;if(j){st.hl=j;rr()}else if(n<2)setTimeout(function(){artLoad(n+1)},1500)})}}
 function render(){
  var j=st.data,T=j.tot,P=j.prev,r=String(j.r);
  var pv=function(k){return P?P[k]:null};
