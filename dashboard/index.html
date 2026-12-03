@@ -147,6 +147,15 @@ footer{margin-top:22px;text-align:center;font-size:10.5px;color:#555}
 .slhd{font:11px 'JetBrains Mono',monospace;color:var(--mute);margin:16px 0 2px;padding-top:10px;border-top:.5px dashed rgba(255,255,255,.14)}
 @media (max-width:600px){.scn{flex-direction:column;align-items:stretch}.scn .stp{width:100%}.scn .stp input{flex:1;width:auto}.scn button{flex:none}.sle{grid-template-columns:22px minmax(0,1fr)}.sle button{grid-column:2;justify-self:end}.sle .m{grid-column:2}.slr.sn{grid-template-columns:22px 46px minmax(0,1fr) auto}}
 .scn .scf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.scn .sg{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.14);border-radius:999px}.scn .sg button{width:auto;height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mute);font:12px 'JetBrains Mono',monospace}.scn .sg button.on{background:rgba(224,36,43,.85);color:#fff}.scn .sg button:disabled{opacity:.3}@media (max-width:600px){.scn .scf{width:100%}.scn .sg{flex:1}.scn .sg button{flex:1}}
+.al2,.fd2,.wk2,.tp2,.fn2,.hl2{margin-top:12px}.al2 li,.fd2 li,.wk2 li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:.5px solid rgba(255,255,255,.06)}.al2 li a{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:inherit;text-decoration:none}
+.av2{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:rgba(255,255,255,.08)}.nm2{display:flex;flex-direction:column;min-width:0;flex:1}.nm2 b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm2 small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch2{display:flex;gap:4px;flex:none}.ch2 i{font-style:normal;font:500 10px 'JetBrains Mono',monospace;padding:3px 7px;border-radius:999px;border:.5px solid rgba(255,255,255,.2);color:#cfcfcf}.ch2 i.r{border-color:var(--acc);color:#ff6a70}
+.more2{margin-top:10px;font:500 11px 'JetBrains Mono',monospace;color:var(--fg);background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;cursor:pointer}h2 .more2{margin:0 0 0 8px;padding:3px 9px}
+.fn2 li{grid-template-columns:minmax(0,1.2fr) 1fr auto}.tp2 li{grid-template-columns:minmax(0,1fr) auto auto}.tp2 a{color:inherit;text-decoration:none}
+.wk2 img,.wk2 li>span:first-child{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:rgba(255,255,255,.06)}.wk2 em{font-style:normal;font-size:12px;min-width:30px;text-align:right;color:#cfcfcf}.wk2 em.c2{color:#ff6a70}
+.k2{width:8px;height:8px;border-radius:50%;flex:none;background:#888}.k2.xok{background:var(--up)}.k2.col{background:var(--acc)}.k2.tz{background:#2c7df7}.k2.eth{background:#9b8cff}
+.hl2 li{grid-template-columns:auto minmax(0,1fr) auto}.dot2{width:9px;height:9px;border-radius:50%}.dot2.ok{background:var(--up)}.dot2.slow{background:#e0b422}.dot2.bad{background:var(--acc)}
+[data-theme=light] .ch2 i{color:#333;border-color:rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -250,8 +259,8 @@ function load(){
  if(st.data)app.classList.add('load');
  var q='?r='+st.r+(st.d?'&d='+st.d:'');
  var H={headers:{authorization:'Bearer '+t}},G=function(u){return fetch(API+u,H).then(function(r){if(r.status===401){try{localStorage.removeItem(TK)}catch(e){}login();return null}return r.json()})};
- Promise.all([G('/api/dash/data'+q),st.tab==='sq'?G('/api/dash/sq'+q):st.tab==='t2'?G('/api/dash/t2'+q):Promise.resolve(null)])
- .then(function(a){app.classList.remove('load');var j=a[0];if(!j)return;st.data=j;if(st.tab==='t2')st.t2=a[1];else st.sq=a[1];st.d=j.end;render()})
+ Promise.all([G('/api/dash/data'+q),st.tab==='sq'?G('/api/dash/sq'+q):st.tab==='t2'?G('/api/dash/t2'+q):st.tab==='art'?G('/api/dash/art'):st.tab==='live'?Promise.all([G('/api/dash/art'),G('/api/dash/health')]):Promise.resolve(null)])
+ .then(function(a){app.classList.remove('load');var j=a[0];if(!j)return;st.data=j;if(st.tab==='t2')st.t2=a[1];else if(st.tab==='art')st.art=a[1];else if(st.tab==='live'){st.art=a[1]&&a[1][0];st.hl=a[1]&&a[1][1]}else st.sq=a[1];st.d=j.end;render()})
  .catch(function(){app.classList.remove('load');if(!st.data)app.innerHTML='<p class="mute" style="text-align:center;margin-top:30vh">network error · pull to refresh</p>'});
 }
 function delta(a,b){if(b==null)return '';if(!b)return a?'<i class="u">new</i>':'<i class="z">±0</i>';var p=Math.round((a-b)/b*100);return '<i class="'+(p>0?'u':p<0?'n':'z')+'">'+(p>0?'+':'')+p+'%</i>'}
@@ -343,6 +352,35 @@ function slWire(){var so=document.getElementById('slon');if(so)so.onchange=funct
   C[k]=v;slSync()}});
  var rs=document.getElementById('slrs');if(rs)rs.onclick=function(){st.slc[st.sldev]=Object.assign({},SLD);if(st.slboth)st.slc[st.sldev==='dt'?'mb':'dt']=Object.assign({},SLD);st.slsaved=0;render()};
  var sv=document.getElementById('slsv');if(sv)sv.onclick=function(){sv.textContent='saving\u2026';slPost({op:'cfg',cfg:st.slc},function(j){if(j&&j.cfg){st.slc={dt:Object.assign({},j.cfg.dt),mb:Object.assign({},j.cfg.mb)};st.slsaved=1}})};}
+/* dashboard v2 (2026-12-03): artists + live tabs */
+var SSB2='https://shillscope.amiraphist.workers.dev';
+function ago(t){if(!t)return '–';var s=Math.max(1,Math.round((Date.now()-t)/1000));if(s<60)return s+'s ago';var m=Math.round(s/60);if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<48)return h+'h ago';return Math.round(h/24)+'d ago'}
+function d8(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10).replace(/-/g,'')}
+function avi(u){return /^https:\/\//.test(u||'')?'<img class="av2" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="av2"></span>'}
+function fsum(A,k,n){var s=0;for(var i=0;i<n;i++){var f=(A.fn||{})[d8(i)]||{};s+=f[k]||0}return s}
+function artBody(){var A=st.art;if(!A)return '<section><p class="mute">loading…</p></section>';
+ var t0=new Date();t0.setUTCHours(0,0,0,0);t0=+t0;var ar=A.artists||[];
+ var nT=ar.filter(function(a){return a.t>=t0}).length,nY=ar.filter(function(a){return a.t>=t0-864e5&&a.t<t0}).length;
+ var tz=ar.filter(function(a){return a.tz}).length,eth=ar.filter(function(a){return a.eth}).length,bd=ar.filter(function(a){return a.badge}).length;
+ var pvT=(A.pvd||{})[d8(0)]||0,pvY=(A.pvd||{})[d8(1)]||0;
+ var s1='<section><h2>artist profiles <span>all time · today vs yesterday</span></h2><div class="tiles">'+tile(fmt(ar.length),'profiles',1)+tile(fmt(nT),'new today',0,delta(nT,nY))+tile(fmt(pvT),'profile views today',0,delta(pvT,pvY))+tile(fmt(tz),'tezos connected')+tile(fmt(eth),'ethereum connected')+tile(fmt(bd),'shillscope badge')+'</div>'+
+ '<ul class="al2">'+(ar.length?ar.slice(0,st.artAll?999:12).map(function(a){return '<li><a href="https://shillscope.art/'+esc(a.h)+'" target="_blank" rel="noopener">'+avi(a.av)+'<span class="nm2"><b>'+esc(a.name)+'</b><small>@'+esc(a.h)+' · '+ago(a.t)+'</small></span></a><span class="ch2">'+(a.tz?'<i>tez</i>':'')+(a.eth?'<i>eth</i>':'')+(a.badge?'<i class="r">badge</i>':'')+'</span></li>'}).join(''):'<li class="mute">nobody yet</li>')+'</ul>'+(ar.length>12&&!st.artAll?'<button class="more2" data-more2>show all '+ar.length+'</button>':'')+'</section>';
+ var lv7=0;for(var i=0;i<7;i++)lv7+=(A.lv||{})[d8(i)]||0;
+ var steps=[['landing visits',lv7],['opened /artist',fsum(A,'intro',7)],['tapped sign in with 𝕏',fsum(A,'xs',7)],['signed in',fsum(A,'xok',7)],['connected tezos',fsum(A,'tz',7)],['connected ethereum',fsum(A,'eth',7)]];
+ var mx=Math.max(1,steps[0][1]);
+ var s2='<section><h2>funnel <span>last 7 days</span></h2><ul class="fn2">'+steps.map(function(x,k){var p=k&&steps[k-1][1]?Math.round(x[1]/steps[k-1][1]*100)+'%':'';return '<li><b>'+x[0]+'</b><div class="track"><i style="width:'+Math.max(x[1]?2:0,Math.round(x[1]/mx*100))+'%"></i></div><em>'+fmt(x[1])+(p?' · '+p:'')+'</em></li>'}).join('')+'</ul><p class="mute" style="margin-top:8px">counting started 3 dec 2026</p></section>';
+ var bars=[];for(var i=13;i>=0;i--){var d=d8(i);bars.push([d,(A.pvd||{})[d]||0])}var bm=Math.max.apply(null,[1].concat(bars.map(function(b){return b[1]})));
+ var s3='<section><h2>most viewed profiles <span>30 days</span></h2><div class="chart">'+bars.map(function(b){return '<div class="b"><i style="height:'+Math.round(b[1]/bm*100)+'%"></i><span>'+fmt(b[1])+'</span><small>'+(+b[0].slice(6))+'</small></div>'}).join('')+'</div><ul class="tp2">'+((A.tops||[]).length?(A.tops||[]).map(function(x,k){return '<li><b><a href="https://shillscope.art/'+esc(x.h)+'" target="_blank" rel="noopener">'+(k+1)+'. @'+esc(x.h)+'</a></b><em>today '+fmt(x.d)+'</em><em>'+fmt(x.t)+'</em></li>'}).join(''):'<li class="mute">no views yet</li>')+'</ul></section>';
+ var s4='<section><h2>most clicked works <span>opens · collect clicks</span></h2><ul class="wk2">'+((A.works||[]).length?(A.works||[]).map(function(w){var im=w.i?(w.i.charAt(0)==='/'?SSB2+w.i:w.i):'';return '<li>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'<span></span>')+'<span class="nm2"><b>'+esc(w.n||w.k)+'</b><small>@'+esc(w.h)+' · '+ago(w.t)+'</small></span><em>'+fmt(w.o)+'</em><em class="c2">'+fmt(w.c)+'</em></li>'}).join(''):'<li class="mute">no clicks yet</li>')+'</ul></section>';
+ return s1+s2+s3+s4}
+var EVN={xok:'signed up',tz:'connected tezos',eth:'connected ethereum',col:'collect click'};
+function liveBody(){var A=st.art,H=st.hl;
+ var f=(A&&A.feed)||[];
+ var s1='<section><h2>live feed <span>newest first</span></h2><ul class="fd2">'+(f.length?f.map(function(e){return '<li>'+avi(e.a)+'<span class="nm2"><b>@'+esc(e.h)+' '+(EVN[e.k]||esc(e.k))+'</b><small>'+(e.n?esc(e.n)+' · ':'')+ago(e.t)+'</small></span><i class="k2 '+esc(e.k)+'"></i></li>'}).join(''):'<li class="mute">nothing yet · sign-ups, wallet connects and collect clicks show here</li>')+'</ul></section>';
+ var s2='<section><h2>site health <span>'+(H?'checked '+ago(H.at):'checking…')+' <button class="more2" data-hl2>check again</button></span></h2><ul class="hl2">'+(H?H.checks.map(function(c){var cl=!c.ok?'bad':c.ms>2500?'slow':'ok';return '<li><i class="dot2 '+cl+'"></i><b>'+esc(c.name)+'</b><em>'+(c.ok?fmt(c.ms)+' ms':(c.st?'error '+c.st:'down'))+'</em></li>'}).join(''):'')+'</ul></section>';
+ return s1+s2}
+document.addEventListener('click',function(e){if(e.target.closest('[data-more2]')){st.artAll=1;render()}else if(e.target.closest('[data-hl2]')){st.hl=null;render();fetch(API+'/api/dash/health',{headers:{authorization:'Bearer '+tok()}}).then(function(r){return r.json()}).then(function(j){st.hl=j;render()}).catch(function(){})}});
+
 function render(){
  var j=st.data,T=j.tot,P=j.prev,r=String(j.r);
  var pv=function(k){return P?P[k]:null};
@@ -360,10 +398,10 @@ function render(){
  var ap='';if(j.apify){var a=j.apify,accs=(a.acc&&a.acc.length)?a.acc:[{name:'main',used:a.used,max:a.max,reset:a.reset}];
   ap='<section><h2>apify <span>reply scans today '+fmt(a.runs)+' / '+fmt(a.cap)+(accs.length>1?' · using '+(a.use===2?'backup':'main'):'')+'</span></h2>'+accs.map(function(c,k){var pct=c.max?Math.min(100,Math.round((c.used||0)/c.max*100)):0,on=accs.length>1&&((a.use===2)===(k===1));
    return (accs.length>1?'<p class="mute" style="margin:'+(k?'14px':'0')+' 0 6px">'+c.name+(on?' · active':'')+'</p>':'')+(c.max!=null?'<div class="ap"><div><b>$'+Number(c.used||0).toFixed(2)+'</b><small>used this month</small></div><div><b>$'+Math.max(0,c.max-(c.used||0)).toFixed(2)+'</b><small>left of $'+Number(c.max).toFixed(2)+(c.reset?' · resets '+short(String(c.reset).slice(0,10)):'')+'</small></div></div><div class="meter"><i style="width:'+pct+'%"></i></div>':'<p class="mute">credit info unavailable</p>')}).join('')+'</section>'}
- var tabs='<div class="tbar"><div class="tabs">'+[['main','main page'],['sq','shill square'],['gen','cm gen'],['earn','objkt ref'],['t2','#200tez'],['sl','slider']].map(function(x){return '<button class="tab'+(st.tab===x[0]?' on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="lv" data-lv></div><div class="lv lvm" data-lv></div></div>';
+ var tabs='<div class="tbar"><div class="tabs">'+[['main','main page'],['art','artists'],['live','live'],['sq','shill square'],['gen','cm gen'],['earn','objkt ref'],['t2','#200tez'],['sl','slider']].map(function(x){return '<button class="tab'+(st.tab===x[0]?' on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="lv" data-lv></div><div class="lv lvm" data-lv></div></div>';
  var gmx=Math.max.apply(null,[1].concat(bars.map(function(x){return x.go||0})));
  var gchart=bars.map(function(x){return '<div class="b'+(x.d>=selA&&x.d<=selB?' sel':'')+'" data-d="'+x.d+'"><i style="height:'+Math.round((x.go||0)/gmx*100)+'%"><em style="height:'+(x.go?Math.min(100,Math.round((x.gm||0)/x.go*100)):0)+'%"></em></i><span>'+fmt(x.go)+'</span><small>'+short(x.d)+'</small></div>'}).join('');
- var body=st.tab==='sl'?slBody():st.tab==='earn'?earnHTML():st.tab==='gen'?gen+'<section><h2>daily <span>tap a day</span></h2><div class="chart">'+(gchart||'<p class="mute">nothing yet</p>')+'</div><div class="legend"><span><i></i>opens</span><span><i class="r"></i>pieces loaded (capped at opens)</span></div></section><footer>private · days in utc</footer>'
+ var body=st.tab==='art'?artBody():st.tab==='live'?liveBody():st.tab==='sl'?slBody():st.tab==='earn'?earnHTML():st.tab==='gen'?gen+'<section><h2>daily <span>tap a day</span></h2><div class="chart">'+(gchart||'<p class="mute">nothing yet</p>')+'</div><div class="legend"><span><i></i>opens</span><span><i class="r"></i>pieces loaded (capped at opens)</span></div></section><footer>private · days in utc</footer>'
   :st.tab==='sq'?sqBody(label):st.tab==='t2'?(st.t2?t2Sw():'')+t2Body(label):
   '<section><h2>'+esc(label)+' <span>'+esc(cmp)+'</span></h2><div class="tiles">'+tile(fmt(T.v),'visits',1,delta(T.v,pv('v')))+tile(fmt(T.g),'galleries',0,delta(T.g,pv('g')))+tile(T.v?(T.g/T.v).toFixed(1):'–','galleries per visit')+'</div></section>'+
   '<section><h2>collect <span>anonymous counts</span></h2><div class="tiles">'+tile(fmt(T.co),'objkt link taps',1,delta(T.co||0,pv('co')))+tile(fmt(T.ce),'other market taps',0,delta(T.ce||0,pv('ce')))+tile(fmt(T.wa),'wallet connect asked',0,delta(T.wa||0,pv('wa')))+tile(fmt(T.wk),'wallet connected',0,delta(T.wk||0,pv('wk')))+tile(fmt(T.wn),'connect failed',0,delta(T.wn||0,pv('wn')))+tile(fmt(T.ss),'collect all sent',0,delta(T.ss||0,pv('ss')))+tile(fmt(T.sf),'collect all failed',0,delta(T.sf||0,pv('sf')))+'</div></section>'+'<section><h2>daily <span>tap a day</span></h2><div class="chart">'+(chart||'<p class="mute">nothing yet</p>')+'</div><div class="legend"><span><i></i>visits</span><span><i class="r"></i>galleries (capped at visits)</span></div></section>'+ap+
