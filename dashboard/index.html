@@ -232,7 +232,7 @@ function ssRing(R,o){
  requestAnimationFrame(tick);
  return{items:function(L,ex){items=L||[];EX=!!ex;FB=ex==='big';layout();if(o.intro&&!INd&&!red&&items.length){INd=1;IN={t0:null,p:0,r:rot};FL.style.opacity='0'}paint();R.classList.add('on')},cfg:function(c){C=norm(c);layout();paint()},destroy:function(){alive=false;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('resize',rs)}};
 }
-var API=/workers\.dev$/.test(location.hostname)?'':'https://shillscope.amiraphist.workers.dev';
+var API=/workers\.dev$|(^|\.)shillscope\.art$/.test(location.hostname)?'':'https://shillscope.amiraphist.workers.dev';/* same-origin api on shillscope.art (2026-12-03): workers.dev is slow/filtered for some networks */
 var TK='ssdash',app=document.getElementById('app');
 var st={r:'1',d:null,data:null,sq:null,tab:(function(){try{return localStorage.getItem('ssdtab')||'main'}catch(e){return 'main'}})()};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
