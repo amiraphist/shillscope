@@ -1970,5 +1970,53 @@ addEventListener('resize',function(){measure();if(state!=='idle'){X.t=max}kick()
 setState('idle');window.__dsw={commit:commit,state:function(){return state}};
 })();
 </script>
+<style>/* hamburger menu (2026-12-03) */
+#mnb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;padding:0;border-radius:999px;border:.5px solid var(--gl-bd);background:var(--gl-bg);box-shadow:var(--gl-sh);color:var(--fg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;overflow:hidden}
+#mnb svg{width:16px;height:16px;position:relative}#mnb.on{color:var(--red,#e0242b)}
+#mnu{position:absolute;right:0;top:calc(100% + 10px);width:220px;box-sizing:border-box;padding:6px;border-radius:18px;border:.5px solid var(--gl-bd);background:rgba(14,14,16,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:60;display:flex;flex-direction:column}
+#mnu[hidden]{display:none}
+#mnu a,#mnu button{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:0;border-radius:12px;background:none;color:#f2f2f2;font:400 13px "JetBrains Mono",monospace;letter-spacing:.02em;text-decoration:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+#mnu a:hover,#mnu button:hover{background:rgba(255,255,255,.08)}
+#mnu .sep{height:1px;margin:4px 8px;background:rgba(255,255,255,.1)}
+#mnu svg{width:15px;height:15px;flex:none;opacity:.75}
+[data-theme=light] #mnu{background:rgba(255,255,255,.97);box-shadow:0 20px 50px rgba(0,0,0,.15)}
+[data-theme=light] #mnu a,[data-theme=light] #mnu button{color:#111}
+[data-theme=light] #mnu a:hover,[data-theme=light] #mnu button:hover{background:rgba(0,0,0,.06)}
+[data-theme=light] #mnu .sep{background:rgba(0,0,0,.1)}
+#mnu .cyp{color:#fff!important;background:var(--red,#e0242b)!important;font-weight:600;margin-bottom:2px}
+#mnu .cyp:hover{filter:brightness(1.1)}
+
+#mnw{position:absolute;top:20px;right:18px;z-index:6}
+#cmg,#cityb,#artb,#tipb,#infob,#thm{visibility:hidden!important;pointer-events:none!important}
+@media (max-width:820px){#mnw{top:14px;right:12px}#mnb{width:34px;height:34px}}
+</style><script>(function(){var w=document.createElement('div');w.id='mnw';(document.getElementById('hero')||document.body).appendChild(w)})();
+function _c(i){var e=document.getElementById(i);e&&e.click()}
+window.MNU={host:'mnw',items:[{l:'create your profile',h:'/artist',ic:'u',cls:'cyp'},{l:'cm gen',h:'/gen/',ic:'g'},{l:'shill square',ic:'c',f:function(){_c('cityb')}},'-',{l:'how it works',ic:'i',f:function(){_c('infob')}},{l:'tip the builder',ic:'t',f:function(){_c('tipb')}},{k:'th',ic:'m',f:function(){_c('thm')}}]};</script><script>/* hamburger menu (2026-12-03); cfg via window.MNU={items:[...]} */
+(function(){var I={u:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.7"/><path d="M2.8 14c.6-2.6 2.6-4 5.2-4s4.6 1.4 5.2 4"/></svg>',
+g:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8h6M8 5v6"/></svg>',
+c:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.8 13.5 5v6L8 14.2 2.5 11V5z"/><path d="M2.5 5 8 8.2 13.5 5M8 8.2v6"/></svg>',
+i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".4" fill="currentColor"/></svg>',
+s:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>',
+t:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5h10v2.2H3zM4 8.7h8V14H4zM8 6.5V14M8 6.5C6.5 3 4 3.6 4.6 5.2 5 6.3 8 6.5 8 6.5zM8 6.5c1.5-3.5 4-2.9 3.4-1.3C11 6.3 8 6.5 8 6.5z"/></svg>',
+m:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M10.5 1.5A6.5 6.5 0 1 0 14.5 11 5.5 5.5 0 0 1 10.5 1.5z"/></svg>'};
+function init(){var host=document.getElementById(window.MNU.host);if(!host||document.getElementById('mnb'))return;
+var b=document.createElement('button');b.id='mnb';b.type='button';b.setAttribute('aria-label','menu');b.setAttribute('aria-expanded','false');
+b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>';
+var m=document.createElement('div');m.id='mnu';m.hidden=true;m.setAttribute('role','menu');
+m.innerHTML=window.MNU.items.map(function(x,n){if(x==='-')return '<div class="sep"></div>';var lab=x.k==='th'?(document.documentElement.dataset.theme==='light'?'dark mode':'light mode'):x.l;
+return (x.h?'<a role="menuitem" href="'+x.h+'"':'<button role="menuitem" type="button" data-n="'+n+'"')+(x.cls?' class="'+x.cls+'"':'')+'>'+(I[x.ic]||'')+'<span>'+lab+'</span>'+(x.h?'</a>':'</button>')}).join('');
+host.appendChild(b);host.appendChild(m);
+function set(o){m.hidden=!o;b.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+m.addEventListener('click',function(e){var it=e.target.closest('button[data-n]');if(!it)return;e.stopPropagation();var x=window.MNU.items[+it.dataset.n];set(false);setTimeout(function(){x.f&&x.f();if(x.k==='th'){it.querySelector('span').textContent=document.documentElement.dataset.theme==='light'?'dark mode':'light mode'}},0)});
+document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('#mnu'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)set(false)});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
+<style>#cypb{position:absolute;top:20px;left:18px;z-index:6;display:inline-flex;align-items:center;gap:8px;height:37px;padding:0 16px;border-radius:999px;background:#e0242b;color:#fff;font:600 13px "JetBrains Mono",monospace;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 20px rgba(224,36,43,.35)}
+#cypb:hover{filter:brightness(1.1)}#cypb svg{width:15px;height:15px}
+body.loaded #cypb{display:none}
+@media (max-width:820px){#cypb{top:14px;left:12px;height:34px;padding:0 13px;font-size:12px}}
+</style><script>(function(){var a=document.createElement('a');a.id='cypb';a.href='/artist';a.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.7"/><path d="M2.8 14c.6-2.6 2.6-4 5.2-4s4.6 1.4 5.2 4"/></svg>create your artist profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>';(document.getElementById('hero')||document.body).appendChild(a)})();</script>
 </body>
 </html>
