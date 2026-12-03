@@ -381,6 +381,9 @@ function liveBody(){var A=st.art,H=st.hl;
  return s1+s2}
 document.addEventListener('click',function(e){if(e.target.closest('[data-more2]')){st.artAll=1;render()}else if(e.target.closest('[data-hl2]')){st.hl=null;render();fetch(API+'/api/dash/health',{headers:{authorization:'Bearer '+tok()}}).then(function(r){return r.json()}).then(function(j){st.hl=j;render()}).catch(function(){})}});
 
+/* 2026-12-03: artists/live tabs fetch their own data on tab switch (was stuck on loading) */
+function artLoad(){var t=tok();if(!t)return;var H={headers:{authorization:'Bearer '+t}},J=function(u){return fetch(API+u,H).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+ J('/api/dash/art').then(function(j){if(j){st.art=j;if(st.tab==='art'||st.tab==='live')render()}});if(st.tab==='live')J('/api/dash/health').then(function(j){if(j){st.hl=j;if(st.tab==='live')render()}})}
 function render(){
  var j=st.data,T=j.tot,P=j.prev,r=String(j.r);
  var pv=function(k){return P?P[k]:null};
@@ -412,7 +415,7 @@ function render(){
  (navOn?'<div class="nav"><button id="pv"'+(j.start<=j.first?' disabled':'')+'>‹</button><span class="d">'+esc(label)+'</span><button id="nx"'+(j.end>=j.today?' disabled':'')+'>›</button></div>':'<div class="nav"><span class="d">since '+short(j.first)+'</span></div>')+'</div>'+
  body;
  if(st.slEng&&st.tab!=='sl'){st.slEng.destroy();st.slEng=null}lvPaint();document.getElementById('lo').onclick=logout;t2Wire();if(st.tab==='sl'){var b0=app.querySelector('.bar0');if(b0)b0.style.display='none';slWire()}
- [].forEach.call(app.querySelectorAll('.tab'),function(b){b.onclick=function(){st.tab=b.getAttribute('data-t');try{localStorage.setItem('ssdtab',st.tab)}catch(e){}if(st.tab==='sq'||st.tab==='t2')load();else render()}});
+ [].forEach.call(app.querySelectorAll('.tab'),function(b){b.onclick=function(){st.tab=b.getAttribute('data-t');try{localStorage.setItem('ssdtab',st.tab)}catch(e){}if(st.tab==='sq'||st.tab==='t2')load();else{render();if(st.tab==='art'||st.tab==='live')artLoad()}}});
  [].forEach.call(app.querySelectorAll('.pill[data-r]'),function(b){b.onclick=function(){st.r=b.getAttribute('data-r');if(st.r==='all')st.d=null;load()}});
  [].forEach.call(app.querySelectorAll('.b'),function(b){b.onclick=function(){st.r='1';st.d=b.getAttribute('data-d');load()}});
  var p=document.getElementById('pv'),x=document.getElementById('nx'),step=r==='1'?1:+r;
