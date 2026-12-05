@@ -7,6 +7,13 @@ D=os.path.dirname(os.path.abspath(__file__))
 UA={'User-Agent':'shillscope-og'}
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
+# id 100000 is not a thread: it builds artist link preview cards queued by the worker (t/100000/<handle>.jpg, 2026-12-05)
+if tid=='100000':
+    import subprocess
+    subprocess.run([sys.executable,'-m','pip','install','-q','numpy'],check=False)
+    q=json.loads(get("https://shillscope.amiraphist.workers.dev/api/artist/ogq")).get('list',[])
+    for h in q[:60]: subprocess.run([sys.executable,D+'/artist.py',str(h),'t/100000'],timeout=120)
+    sys.exit(0)
 j=json.loads(get(f"https://shillscope.amiraphist.workers.dev/api/replies?id={tid}"))
 items=[i for i in j.get('items',[]) if any(m.get('type')=='photo' for m in i.get('media',[]))]
 if len(items)<3: print('too few art replies',len(items)); sys.exit(0)
