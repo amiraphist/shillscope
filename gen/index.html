@@ -174,7 +174,8 @@ function compose(){ const v={}; F.forEach(k=>v[k]=$('#'+k).value.trim());
   const L=[]; if(v.title) L.push('· Name: '+v.title); if(v.coll) L.push('· Collection: '+v.coll);
   const pr=[v.price?v.price+' '+v.cur:'', v.sale].filter(Boolean).join(' · '); if(pr) L.push('· Price: '+pr);
   if(v.desc&&$('#wd').checked) L.push('· Description: '+v.desc.replace(/\s*\n+\s*/g,' '));
-  let o=L.join('\n'); if(v.link&&$('#wl').checked) o+=(o?'\n\n':'')+'Link: '+v.link; if(o&&$('#ws').checked) o+='\n\n#shillscope'; if(o&&$('#wg').checked) o=GM+'\n\n'+o; $('#out').value=o; count(); }
+  if(L.length&&$('#ws').checked){ if(v.desc&&$('#wd').checked) L[L.length-1]+=' #shillscope'; else L.push('#shillscope'); }   /* hashtag ends the description; no description: own line after price (Amir 2026-12-06) */
+  let o=L.join('\n'); if(o&&$('#wg').checked) o=GM+'\n\n'+o; if(v.link&&$('#wl').checked) o+=(o?'\n\n':'')+v.link; /* bare link, always last */ $('#out').value=o; count(); }
 function count(){ const t=$('#out').value.replace(/https?:\/\/\S+/g,'x'.repeat(23)); const n=[...t].length, c=$('#cnt'); c.textContent=n+'/280'; c.classList.toggle('over',n>280); }
 $('#out').addEventListener('input',count);
 const A=window.SSB||location.origin;
