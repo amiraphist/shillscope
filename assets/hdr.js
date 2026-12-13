@@ -17,7 +17,7 @@ var st=D.createElement('style');st.textContent=css;D.head.appendChild(st);
 var h=D.createElement('div');h.className='ssh';
 h.innerHTML='<div><button class="hp i" type="button" aria-label="back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5"/></svg></button><a class="hp" href="/">shill<b>scope</b></a></div>'
 +'<div><button class="hp i mb" type="button" aria-label="menu"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></button>'
-+'<div class="mn" hidden><a href="/">home</a><a href="/gen/">cm gen</a><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a>'+(NOTH?'':'<button type="button" class="tt">light / dark</button>')+'</div></div>';
++'<div class="mn" hidden><a href="/">home</a><a href="/artists">artists</a><a href="/gen/">cm gen</a><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a>'+(NOTH?'':'<button type="button" class="tt">light / dark</button>')+'</div></div>';
 D.body.appendChild(h);
 h.querySelector('[aria-label=back]').onclick=function(){try{if(history.length>1&&D.referrer&&new URL(D.referrer).origin===location.origin){history.back();return}}catch(e){}location.href='/'};
 var mb=h.querySelector('.mb'),mn=h.querySelector('.mn');
