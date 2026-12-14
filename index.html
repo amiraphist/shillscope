@@ -2020,10 +2020,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 body.loaded #cypb{display:none}
 #arpb{position:absolute;z-index:6;display:inline-flex;align-items:center;height:37px;padding:0 16px;border-radius:999px;border:.5px solid rgba(255,255,255,.22);background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:600 13px "JetBrains Mono",monospace;letter-spacing:.02em;text-decoration:none}
 #arpb:hover{background:rgba(224,36,43,.85)}
-#arpb{overflow:hidden;gap:7px;border-color:rgba(255,120,124,.55);box-shadow:0 0 0 0 rgba(224,36,43,.55);animation:arpP 2.6s ease-out infinite}
+#arpb{overflow:hidden;gap:7px;border-color:rgba(255,255,255,.4);animation:arpP 7s linear infinite}
 #arpb::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:arpS 3.2s ease-in-out infinite;pointer-events:none}
 #arpb i{width:7px;height:7px;border-radius:50%;background:#e0242b;box-shadow:0 0 8px #e0242b;animation:arpD 1.3s ease-in-out infinite alternate}
-@keyframes arpP{0%{box-shadow:0 0 0 0 rgba(224,36,43,.55)}70%{box-shadow:0 0 0 10px rgba(224,36,43,0)}100%{box-shadow:0 0 0 0 rgba(224,36,43,0)}}
+@keyframes arpP{0%{box-shadow:0 0 16px 3px rgba(255,59,48,.75),0 0 30px 6px rgba(255,59,48,.3)}14%{box-shadow:0 0 16px 3px rgba(255,149,0,.75),0 0 30px 6px rgba(255,149,0,.3)}29%{box-shadow:0 0 16px 3px rgba(255,214,10,.75),0 0 30px 6px rgba(255,214,10,.3)}43%{box-shadow:0 0 16px 3px rgba(52,199,89,.75),0 0 30px 6px rgba(52,199,89,.3)}57%{box-shadow:0 0 16px 3px rgba(10,132,255,.75),0 0 30px 6px rgba(10,132,255,.3)}71%{box-shadow:0 0 16px 3px rgba(88,86,214,.75),0 0 30px 6px rgba(88,86,214,.3)}86%{box-shadow:0 0 16px 3px rgba(191,90,242,.75),0 0 30px 6px rgba(191,90,242,.3)}100%{box-shadow:0 0 16px 3px rgba(255,59,48,.75),0 0 30px 6px rgba(255,59,48,.3)}}
 @keyframes arpS{0%,55%{left:-60%}100%{left:130%}}
 @keyframes arpD{to{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#arpb,#arpb::after,#arpb i{animation:none}}
