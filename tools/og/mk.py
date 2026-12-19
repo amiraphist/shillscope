@@ -64,11 +64,11 @@ open(out+'/index.html','w').write(f'''<!doctype html><html lang="en"><head><meta
 <meta property="og:title" content="@{u} thread · every piece in one gallery">
 <meta property="og:description" content="Every artwork reply in one gallery: live prices, for-sale filter, collect list.">
 <meta property="og:url" content="https://shillscope.art/t/{tid}/">
-<meta property="og:image" content="https://shillscope.art/t/{tid}/og.jpg">
+<meta property="og:image" content="https://shillscope.art/t/{tid}/og.jpg?v={total}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@shillscope">
-<meta name="twitter:image" content="https://shillscope.art/t/{tid}/og.jpg">
+<meta name="twitter:image" content="https://shillscope.art/t/{tid}/og.jpg?v={total}">
 <link rel="icon" href="/favicon.svg">
 <meta http-equiv="refresh" content="0;url=/?t={tid}">
 <script>location.replace('/?t={tid}'+location.hash)</script>
