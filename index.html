@@ -458,7 +458,7 @@ body.feedmode .zoom{display:none}
 @media (max-width:820px){ #scope{height:28px;padding:0 12px;font-size:11px} }
 #scope::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ca),transparent 0 62%,rgba(224,36,43,.25) 72%,#e0242b 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cmgspin 3s linear infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#scope::after{animation:none;background:#e0242b;opacity:.6}}
-body.loaded #hot{display:none}#hot{transition:opacity .25s ease,visibility .25s}body.tiding #hot{opacity:0;visibility:hidden;pointer-events:none}
+#hot.hwait{visibility:hidden;pointer-events:none}body.loaded #hot{display:none}#hot{transition:opacity .25s ease,visibility .25s}body.tiding #hot{opacity:0;visibility:hidden;pointer-events:none}
 #slab{position:relative;z-index:1;margin:16px auto 0;width:min(320px,92%);display:flex;align-items:center;justify-content:center;gap:14px;user-select:none;-webkit-user-select:none}
 #slab .dot{flex:none;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:blink 2s infinite}
 #slab .px{display:flex;align-items:baseline;gap:4px;color:#fff;white-space:nowrap;min-width:0}
@@ -644,7 +644,7 @@ addEventListener('resize',pos);if(document.fonts&&document.fonts.ready)document.
   </form>
   <p id="err" class="mono"></p>
 
-  <div id="hot" hidden><p class="mono hl"><i class="dot"></i>art shill threads live now</p><div id="wheel"><div class="rows"></div></div></div>
+  <div id="hot" hidden><script>try{if(localStorage.getItem('ss:hot0')!=='1'){var _h=document.getElementById('hot');_h.hidden=false;_h.classList.add('hwait')}}catch(e){}</script><p class="mono hl"><i class="dot"></i>art shill threads live now</p><div id="wheel"><div class="rows"></div></div></div>
 <div id="slab" role="group" aria-label="ETH and XTZ price"><i class="dot"></i>
   <div class="px" id="px-eth"><b>ETH</b><span class="v">—</span><span class="c mono"></span></div>
   <div class="px" id="px-xtz"><b>XTZ</b><span class="v">—</span><span class="c mono"></span></div>
@@ -1247,7 +1247,7 @@ let tx=null; $('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{
 $('#lb').addEventListener('touchend',e=>{ if(tx==null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) step(d<0?1:-1); tx=null; });
 
 /* ================= controls ================= */
-(function(){ fetch(SSB+'/api/hot').then(r=>r.json()).then(j=>{ let L=(j.items||[]).slice(0,14); if(!L.length) return;
+(function(){ const hw=()=>{const h=$('#hot');if(h.classList.contains('hwait')){h.classList.remove('hwait');h.hidden=true}};fetch(SSB+'/api/hot').then(r=>r.json()).then(j=>{ let L=(j.items||[]).slice(0,14); try{localStorage.setItem('ss:hot0',L.length?'0':'1')}catch(e){} if(!L.length){ hw(); return; }
   while(L.length<5) L=L.concat(L);                       // enough rows to fill the wheel
   const h=$('#hot'), R=h.querySelector('.rows'), n=L.length;
   R.innerHTML=L.map(t=>`<a class="hth" href="https://x.com/${esc(t.u)}/status/${esc(t.id)}" target="_blank" rel="noopener">${t.av?`<img src="${esc(t.av)}" alt="">`:''}<span><b>@${esc(t.u)}${vf({vtype:t.vt})}</b><span class="mono">${esc((t.t||'').slice(0,70))}</span></span></a>`).join('');
@@ -1255,7 +1255,7 @@ $('#lb').addEventListener('touchend',e=>{ if(tx==null) return; const d=e.changed
   const place=()=>els.forEach((el,i)=>{ let d=((i-c)%n+n)%n; if(d>n/2) d-=n;   // -2..2 around the pill
     const far=Math.abs(d)>2, jump=el._d!=null&&Math.abs(d-el._d)>1; el._d=d; el.style.transition=(far||jump)?'none':''; const Z=matchMedia('(max-width:820px)').matches?1.05:1.12, ad=Math.abs(d); el.style.transform=`translateY(${d*36}px) rotateX(${-d*28}deg) scale(${ad?1-ad*.12:Z})`; el.style.filter=ad?`blur(${ad*.8}px)`:'none';
     el.style.opacity=far?0:Math.abs(d)===0?1:Math.abs(d)===1?.45:.15; el.classList.toggle('on',d===0); });
-  place(); h.hidden=false;
+  place(); h.classList.remove('hwait'); h.hidden=false;
   const sb=document.createElement('button'); sb.type='button'; sb.id='scope'; sb.className='pill'; sb.textContent='scope →'; sb.setAttribute('aria-label','open this thread as a gallery');
   sb.onclick=e=>{ e.stopPropagation(); const a=els[c]; if(!a) return; $('#u').value=a.href; $('#f').requestSubmit(); }; $('#wheel').appendChild(sb);   // back inside the wheel, keeps red stroke (user, 2026-10-31)
   const W=$('#wheel'); W.onpointerenter=e=>{ if(e.pointerType==='mouse') paused=true; }; W.onpointerleave=()=>paused=false;
@@ -1266,7 +1266,7 @@ $('#lb').addEventListener('touchend',e=>{ if(tx==null) return; const d=e.changed
   W.addEventListener('touchend',e=>{ ty=null; paused=false; if(moved) e.preventDefault(); },{passive:false});
   W.addEventListener('click',e=>{ if(moved){ e.preventDefault(); moved=false; } },true);
   setInterval(()=>{ if(paused||document.hidden||document.body.classList.contains('loaded')||Date.now()-lastMove<4000) return; c=(c+1)%n; place(); lastMove=Date.now(); },500);
-}).catch(()=>{}); })();
+}).catch(()=>{ hw(); }); })();
 $('#f').onsubmit=e=>{
   e.preventDefault(); $('#err').textContent='';
   const id=parseId($('#u').value); if(!id&&genSite($('#u').value)){ location.href='/gen/?url='+encodeURIComponent($('#u').value.trim()); return; } if(!id){ $('#err').textContent='paste an x.com or objkt.social thread link'; return; }
